@@ -1,10 +1,11 @@
 const base = import.meta.env.BASE_URL;
+const image = (file) => `${base}images/${file}`;
 
 export const client = {
   name: "Eleiza Guedes",
   brandLine: "ESTÉTICA FACIAL",
-  logo: null,
-  portrait: null,
+  logo: image("Logo.jpg"),
+  portrait: image("Eleiza.jpg"),
   location: "Parque Campolim · Sorocaba / SP",
   address: "Rua Estela Campolim, 31 · Parque Campolim · Sorocaba / SP · 18047-600",
   phone: "(11) 94315-8633",

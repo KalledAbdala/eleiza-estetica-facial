@@ -106,7 +106,10 @@ export default function WorkCarousel() {
             {workCarouselItems.map((item, index) => (
               <article className="care-slide" key={item.file} aria-label={`${index + 1} de ${workCarouselItems.length}`}>
                 <div className="care-slide-image">
-                  {item.src ? <img src={item.src} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} /> : <div className="media-placeholder media-placeholder-slide"><span>{item.category}</span><strong>{item.alt}</strong><small>Arquivo previsto: public/images/{item.file}</small></div>}
+                  {item.src ? item.type === "video"
+                    ? <video src={item.src} autoPlay muted loop playsInline preload="auto" aria-label={item.alt} />
+                    : <img src={item.src} alt={item.alt} loading={index === 0 ? "eager" : "lazy"} />
+                    : <div className="media-placeholder media-placeholder-slide"><span>{item.category}</span><strong>{item.alt}</strong><small>Arquivo previsto: public/{item.type === "video" ? "videos" : "images"}/{item.file}</small></div>}
                   <span className="slide-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                 </div>
                 <div className="care-slide-copy">

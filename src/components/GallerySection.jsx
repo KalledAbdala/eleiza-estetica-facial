@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { galleryPhotos, galleryVideos } from "../data/media.js";
+import { galleryContent, galleryPhotos } from "../data/media.js";
 import SectionHeading from "./SectionHeading.jsx";
 
 function PhotoCard({ item, index, onOpen }) {
@@ -18,7 +18,29 @@ function PhotoCard({ item, index, onOpen }) {
 
 function VideoCard({ item, index }) {
   const videoRef = useRef(null);
+  const keepExpandedUntilRef = useRef(0);
   const [isExpanded, setIsExpanded] = useState(false);
+
+  function preserveExpandedForControls(event) {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const bounds = video.getBoundingClientRect();
+    const x = event.clientX - bounds.left;
+    const y = event.clientY - bounds.top;
+    const inControlBar = y >= bounds.height - 58;
+    const isPauseButton = inControlBar && x <= bounds.width * 0.14;
+
+    if (inControlBar && !isPauseButton) {
+      keepExpandedUntilRef.current = performance.now() + 1400;
+    }
+  }
+
+  function handlePause() {
+    const video = videoRef.current;
+    if (video?.seeking || performance.now() < keepExpandedUntilRef.current) return;
+    setIsExpanded(false);
+  }
 
   useEffect(() => {
     function handleEscape(event) {
@@ -31,7 +53,7 @@ function VideoCard({ item, index }) {
 
   return (
     <figure className={`gallery-card gallery-video-card${isExpanded ? " is-expanded" : ""}`} data-reveal>
-      <div className="gallery-video-frame">{item.src ? <video ref={videoRef} controls controlsList="nofullscreen" playsInline preload="metadata" aria-label={item.title} onPlay={() => setIsExpanded(true)} onPause={() => setIsExpanded(false)} onEnded={() => setIsExpanded(false)}><source src={item.src} type="video/mp4" />Seu navegador não consegue reproduzir este vídeo.</video> : <div className="media-placeholder media-placeholder-video"><span>VÍDEO {String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong><small>Coloque o arquivo em public/videos/{item.file}</small></div>}</div>
+      <div className="gallery-video-frame">{item.src ? <video ref={videoRef} controls controlsList="nofullscreen" playsInline preload="metadata" aria-label={item.title} onPointerDownCapture={preserveExpandedForControls} onPlay={() => setIsExpanded(true)} onSeeking={() => { keepExpandedUntilRef.current = performance.now() + 1400; }} onPause={handlePause} onEnded={() => setIsExpanded(false)}><source src={item.src} type="video/mp4" />Seu navegador não consegue reproduzir este vídeo.</video> : <div className="media-placeholder media-placeholder-video"><span>VÍDEO {String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong><small>Coloque o arquivo em public/videos/{item.file}</small></div>}</div>
       <figcaption><span>Vídeo · {String(index + 1).padStart(2, "0")}</span><strong>{item.title}</strong><p>{item.caption}</p></figcaption>
     </figure>
   );
@@ -56,10 +78,10 @@ export default function GallerySection() {
   return (
     <section className="gallery-section section-wrap" id="galeria" aria-labelledby="gallery-title">
       <SectionHeading titleId="gallery-title" eyebrow="Registros de cuidado" title="Beleza nos detalhes." description="Um espaço para mostrar os resultados, os bastidores e o jeito de cuidar da Eleiza." />
-      <div className="gallery-subheading"><span>01</span><h3>Fotos do trabalho</h3><p>Troque cada espaço pelo arquivo indicado.</p></div>
-      <div className="gallery-grid">{galleryPhotos.map((item, index) => <PhotoCard key={item.file} item={item} index={index} onOpen={() => setActivePhotoIndex(index)} />)}</div>
-      <div className="gallery-subheading video-subheading"><span>02</span><h3>Vídeos</h3><p>Espaços previstos para bastidores, dicas e procedimentos.</p></div>
-      <div className="gallery-grid gallery-video-grid">{galleryVideos.map((item, index) => <VideoCard key={item.file} item={item} index={index} />)}</div>
+      <div className="gallery-subheading"><span>01</span><h3>Conteúdos</h3><p>Fotos e vídeos de tratamentos, bastidores e resultados.</p></div>
+      <div className="gallery-grid">{galleryContent.map((item, index) => item.type === "video"
+        ? <VideoCard key={item.file} item={item} index={galleryContent.slice(0, index + 1).filter((contentItem) => contentItem.type === "video").length - 1} />
+        : <PhotoCard key={item.file} item={item} index={galleryPhotos.findIndex((photoItem) => photoItem.file === item.file)} onOpen={() => setActivePhotoIndex(galleryPhotos.findIndex((photoItem) => photoItem.file === item.file))} />)}</div>
       <dialog
         className="gallery-lightbox"
         ref={lightboxRef}

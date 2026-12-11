@@ -10,19 +10,17 @@ Vitrine de demonstração em React para organizar informações públicas do per
 
 ## Posicionamento das fotos e vídeos
 
-Os espaços da página mostram a finalidade de cada mídia e o nome previsto do arquivo. Coloque suas mídias nos diretórios indicados:
+As mídias que você colocou em `public/images/` e `public/videos/` já estão distribuídas pela página:
 
 | Posição | Arquivo | Onde aparece |
 | --- | --- | --- |
-| Hero, retrato vertical | `public/images/hero-eleiza.jpg` | Foto principal na abertura |
-| Carrossel, cuidado facial | `public/images/resultado-limpeza-de-pele.jpg` | Carrossel horizontal de trabalhos |
-| Carrossel, sobrancelhas | `public/images/resultado-sobrancelhas.jpg` | Carrossel horizontal de trabalhos |
-| Carrossel, noivas | `public/images/preparacao-noiva.jpg` | Carrossel horizontal de trabalhos |
-| Sobre, marca | `public/images/logo-eleiza.png` | Marca no header e seção sobre |
-| Galeria | Arquivos listados em `src/data/media.js` | Grade de fotos com ampliação |
-| Vídeos | Arquivos listados em `src/data/media.js` | Grade de vídeos |
+| Hero, retrato vertical | `public/images/Eleiza.jpg` | Foto principal na abertura |
+| Marca | `public/images/Logo.jpg` | Header e seção sobre |
+| Carrossel de trabalhos | Cuidados faciais, sobrancelhas e preparação para noivas | Carrossel horizontal de trabalhos |
+| Conteúdos | 8 fotos e 7 vídeos em `public/` | Grade única com fotos ampliáveis e vídeos com controles |
+| Carrossel horizontal | Fotos e vídeos nomeados por tema em `public/images/` e `public/videos/` | Percurso horizontal com os registros de tratamentos e conteúdos da profissional |
 
-Depois de adicionar as mídias, atualize `src/data/client.js` para apontar `logo` e `portrait` aos arquivos da marca e do hero. Em `src/data/media.js`, troque `src: null` pelo caminho correspondente, por exemplo `imagePath("hero-eleiza.jpg")` ou `videoPath("video-01-rotina-na-clinica.mp4")`. Os nomes também estão exibidos nos espaços da página para orientar a troca.
+Os nomes e textos alternativos estão reunidos em `src/data/media.js`, e as informações da profissional e da marca em `src/data/client.js`.
 
 ## Organização
 
