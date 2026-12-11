@@ -6,9 +6,10 @@ import GallerySection from "./components/GallerySection.jsx";
 import TestimonialsSection from "./components/TestimonialsSection.jsx";
 import ContactSection from "./components/ContactSection.jsx";
 import Footer from "./components/Footer.jsx";
+import CursorGlow from "./components/CursorGlow.jsx";
 import useReveal from "./hooks/useReveal.js";
 
 export default function App() {
   useReveal();
-  return <div className="site-shell"><Header /><main><Hero /><ServicesSection /><AboutSection /><GallerySection /><TestimonialsSection /><ContactSection /></main><Footer /></div>;
+  return <div className="site-shell"><CursorGlow /><Header /><main><Hero /><ServicesSection /><AboutSection /><GallerySection /><TestimonialsSection /><ContactSection /></main><Footer /></div>;
 }
